@@ -18,7 +18,8 @@
     var sword = document.getElementById('sword');
     var blade = document.getElementById('blade');
     var handle = document.getElementById('handle');
-    var expirationDiv = document.getElementById('expiration');
+    var expirationDiv = document.getElementById('expiration-time') ||
+      document.getElementById('expiration');
     var myimg = document.getElementById('myimg');
     var under = document.getElementById('under');
 
