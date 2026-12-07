@@ -1,0 +1,16 @@
+# Cloudflare Pages 响应头配置
+# 作用：把静态资源的 MIME 固定成浏览器认可的写法，
+# 避免源站把它猜成 application/x-javascript 之类导致脚本被拒。
+# 如果 Pages 本身已经返回 text/javascript，这里就是幂等的覆盖。
+
+/app.js
+  Content-Type: text/javascript; charset=utf-8
+
+/style.css
+  Content-Type: text/css; charset=utf-8
+
+/*.png
+  Content-Type: image/png
+
+/index.htm
+  Cache-Control: no-store
