@@ -18,13 +18,24 @@
     var sword = document.getElementById('sword');
     var blade = document.getElementById('blade');
     var handle = document.getElementById('handle');
-    var expirationDiv = document.getElementById('expiration-time') ||
-      document.getElementById('expiration');
+    var expirationDiv = document.getElementById('expiration');
     var myimg = document.getElementById('myimg');
     var under = document.getElementById('under');
 
     if (!square || !sword || !blade || !handle || !expirationDiv || !myimg || !under) {
       return;
+    }
+
+    /*
+     * 倒计时只写 #expiration-time 这一个节点。
+     * 绝对不能写 #expiration 的 textContent —— 那会把它下面的
+     * 「可以使用多次」一并清掉，表现就是点一下提示行就消失了。
+     */
+    var timeNode = document.getElementById('expiration-time');
+    if (!timeNode) {
+      timeNode = document.createElement('div');
+      timeNode.id = 'expiration-time';
+      expirationDiv.insertBefore(timeNode, expirationDiv.firstChild);
     }
 
     under.style.display = 'none';
@@ -44,7 +55,7 @@
       if (minus < 0) {
         minus = 0;
       }
-      expirationDiv.textContent = '有效期限 : 4/?? ??:??:' +
+      timeNode.textContent = '有效期限 : 4/?? ??:??:' +
         minus.toLocaleString(undefined, { minimumIntegerDigits: 2 });
     });
   }
